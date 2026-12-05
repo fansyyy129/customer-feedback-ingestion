@@ -17,7 +17,7 @@ The returned review objects exposed 11 keys: `reviewId`, `userName`, `userImage`
 
 **Useful text:** Retrieved comments ranged from emoji-only feedback to longer, issue-specific reviews (e.g., ads, crashes, shopping lists, app performance). A Spanish-language review appeared despite `lang="en"`; language filtering is not guaranteed.
 
-**Repeatability:** Manual reruns succeeded and previously observed reviews could be retrieved again. Since the newest-first feed changes, the exact five reviews need not remain identical.
+**Repeatability:** Manual reruns succeeded and previously observed reviews could be retrieved again.
 
 ## Limitations and Recommendation
 - This was a small technical test: **3 apps × 5 requested reviews**. Pagination, high-volume retrieval, long-term stability, and comparison against the original store interface were **not** validated.
