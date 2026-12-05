@@ -22,8 +22,6 @@ The returned review objects exposed 11 keys: `reviewId`, `userName`, `userImage`
 ## Limitations and Recommendation
 - This was a small technical test: **3 apps × 5 requested reviews**. Pagination, high-volume retrieval, long-term stability, and comparison against the original store interface were **not** validated.
 - Metadata keys do not guarantee populated values (e.g., `appVersion=None`).
-- The library is unofficial. Technical accessibility **does not establish authorization** for automated commercial collection or reuse. Applicable terms and an approved access route require confirmation.
-
-**Assessment:** Promising for further evaluation of review-text analytics, but **not yet approved or validated for production ingestion**. Compare with Apple App Store and confirm permitted access before recommending implementation.
+- The library is unofficial.
 
 **Reproducible test:** [`tests/test_google_play.py`](../tests/test_google_play.py).
