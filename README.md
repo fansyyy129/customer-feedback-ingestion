@@ -1,23 +1,50 @@
 # customer-feedback-ingestion
-Data source feasibility assessment and ingestion research for customer feedback analytics
+
+Data source feasibility assessment and ingestion research for customer feedback analytics.
 
 ## Research Documentation
 
 - [Amazon Feasibility Assessment](research/amazon.md)
 - [Reddit Feasibility Assessment](research/reddit.md)
 - [Yelp Feasibility Assessment](research/yelp.md)
-- [Google Play — Initial Review Retrieval Test](research/google_play.md)
-- [Apple App Store — Review Retrieval Test](research/apple_app_store.md)
+- [Google Play – Initial Review Retrieval Test](research/google_play.md)
+- [Apple App Store – Initial Review Retrieval Test](research/apple_app_store.md)
+- **[Google Play vs. Apple App Store – Final Comparison & Recommendation](research/google_apple_comparison.md)**
 
-## Google Play Test
+## Python Test Scripts
 
-- [Google Play Python test script](tests/test_google_play.py)
-- [Apple App Store Python test script](tests/test_apple_store.py)
-- Install dependency: `python -m pip install -r requirements.txt`
-- Run from repository root: `python tests/test_google_play.py` or `python tests/test_apple_store.py`
-- This test uses an unofficial library and makes live requests. Run only where permitted; do not publish raw review dumps.
+**Initial Feasibility Tests**
+- [Google Play Initial Test](tests/test_google_play.py)
+- [Apple App Store Initial Test](tests/test_apple_store.py)
 
-## Next Steps
+**Extended Comparison Tests**
+- [Google Play Comparison Test](tests/test_more_google_play.py)
+- [Apple App Store Comparison Test](tests/test_more_apple_store.py)
 
-- Compare Google Play with Apple App Store review access.
-- Confirm authorized data access and usage terms before any production ingestion.
+### Setup
+
+Install dependencies:
+
+`python -m pip install -r requirements.txt`
+
+Run the comparison tests from the repository root:
+
+`python tests/test_more_google_play.py`
+
+`python tests/test_more_apple_store.py`
+
+## Comparison Summary
+
+We tested Spotify, Amazon Shopping, and Notion across Google Play and Apple App Store, retrieving 400 reviews per application per platform (2,400 reviews total).
+
+| Metric | Google Play | Apple App Store |
+|---|---|---|
+| Reviews Retrieved | 1,200 | 1,200 |
+| Duplicate Review IDs | 0 | 0 |
+| Missing Review Text | 0 | 0 |
+| Missing App Version | 184 | 0 |
+| Reviews with ≥10 Words | 589 (49.1%) | 897 (74.8%) |
+
+**Recommendation:** Apple App Store is the preferred primary working source for the Phase I ingestion prototype, based on the observed metadata completeness, feedback richness, and successful page-based retrieval.
+
+See the [final comparison report](research/google_apple_comparison.md) for detailed findings and limitations.
