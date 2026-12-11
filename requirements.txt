@@ -1,2 +1,4 @@
 google-play-scraper
 requests
+pandas
+langdetect
