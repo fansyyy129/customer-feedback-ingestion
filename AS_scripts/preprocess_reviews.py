@@ -6,6 +6,7 @@ import unicodedata
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+import argparse  # edited on 12/19
 
 from langdetect import detect, DetectorFactory
 
@@ -81,22 +82,23 @@ def detect_language(text):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--batch", type=str, default=None)
+    args = parser.parse_args()
+    
     if not RAW_ROOT.exists():
-        raise FileNotFoundError(
-            "Raw data folder not found."
-        )
+        raise FileNotFoundError("Raw data folder not found.")
 
-    batches = sorted(
-        path for path in RAW_ROOT.iterdir()
-        if path.is_dir()
-    )
+    batches = sorted(path for path in RAW_ROOT.iterdir() if path.is_dir())
 
     if not batches:
-        raise FileNotFoundError(
-            "No collection batches found."
-        )
+        raise FileNotFoundError("No collection batches found.")
 
-    batch_dir = batches[-1]
+    batch_dir = RAW_ROOT / args.batch if args.batch else batches[-1]
+
+    if not batch_dir.is_dir():
+        raise FileNotFoundError(f"Batch not found: {batch_dir}")
+
     run_id = batch_dir.name
 
     records = []
@@ -117,30 +119,24 @@ def main():
 
         for review in data.get("reviews", []):
             stats["raw_reviews"] += 1
-
-            review_id = clean_text(
-                get_label(review, "id")
-            )
-
+            
+            review_id = clean_text(get_label(review, "id"))
+            
             if not review_id or app_id is None:
                 stats["missing_keys"] += 1
                 continue
-
+            
             key = (app_id, review_id)
-
+            
             if key in seen_ids:
                 stats["duplicate_ids"] += 1
                 continue
-
+            
             seen_ids.add(key)
+            
+            rating = parse_rating(get_label(review, "im:rating"))
 
-            rating = parse_rating(
-                get_label(review, "im:rating")
-            )
-
-            review_date = parse_timestamp(
-                get_label(review, "updated")
-            )
+            review_date = parse_timestamp(get_label(review, "updated"))
 
             if rating is None:
                 stats["invalid_ratings"] += 1
@@ -150,13 +146,9 @@ def main():
                 stats["invalid_dates"] += 1
                 continue
 
-            title = clean_text(
-                get_label(review, "title")
-            )
+            title = clean_text(get_label(review, "title"))
 
-            text = clean_text(
-                get_label(review, "content")
-            )
+            text = clean_text(get_label(review, "content"))
 
             if text is None:
                 stats["missing_text"] += 1
@@ -179,9 +171,7 @@ def main():
                 "language": detect_language(text),
             })
 
-    OUTPUT_FILE.parent.mkdir(
-        parents=True, exist_ok=True
-    )
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     with open(
         OUTPUT_FILE,
