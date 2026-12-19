@@ -2,3 +2,4 @@ google-play-scraper
 requests
 pandas
 langdetect
+mysql-connector-python

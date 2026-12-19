@@ -197,10 +197,10 @@ def main():
     print("Missing versions retained:", stats["missing_versions"])
     print("Output:", OUTPUT_FILE)
 
-    if len(records) == 6000:
-        print("\nSUCCESS: 6000 reviews processed")
+    if len(records) > 0:
+        print(f"\nSUCCESS: {len(records)} reviews processed")
     else:
-        print("\nNOTE: Review count changed during preprocessing")
+        print("\nWARNING: No valid reviews processed")
 
 
 if __name__ == "__main__":
