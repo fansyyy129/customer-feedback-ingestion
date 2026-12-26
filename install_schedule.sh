@@ -15,7 +15,7 @@ cat > "$RUNNER" <<EOF
 set -eu
 export MYSQL_PASSWORD="\$(security find-generic-password -a ${USER} -s apple_reviews_mysql -w)"
 cd "$ROOT"
-exec "$PYTHON" AS_scripts/run_pipeline.py --apps Spotify --max-pages 2
+exec "$PYTHON" AS_scripts/run_pipeline.py --apps Spotify Notion Todoist --max-pages 2
 EOF
 chmod 700 "$RUNNER"
 PLIST="$HOME/Library/LaunchAgents/com.customerfeedback.apple-reviews.plist"
@@ -24,8 +24,8 @@ cat > "$PLIST" <<EOF
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>Label</key><string>com.customerfeedback.apple-reviews</string>
-<key>ProgramArguments</key><array><string>$RUNNER</string></array>
-<key>StartInterval</key><integer>21600</integer>
+<key>ProgramArguments</key><array><string>/bin/zsh</string><string>$RUNNER</string></array>
+<key>StartInterval</key><integer>43200</integer>
 <key>StandardOutPath</key><string>$ROOT/data/logs/scheduler.stdout.log</string>
 <key>StandardErrorPath</key><string>$ROOT/data/logs/scheduler.stderr.log</string>
 </dict></plist>
@@ -33,5 +33,5 @@ EOF
 plutil -lint "$PLIST"
 launchctl bootout "gui/$(id -u)" "$PLIST" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
-echo "Installed: every 6 hours while Mac is awake and logged in."
+echo "Installed: every 12 hours while Mac is awake and logged in."
 echo "Logs: $ROOT/data/logs/"
