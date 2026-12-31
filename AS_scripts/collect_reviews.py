@@ -43,6 +43,7 @@ def collect_app(app_name, app_id, category, max_pages):
     seen_ids = set()
     pages_collected = 0
     errors = []
+    empty_pages = []
 
     print(f"\n=== {app_name} ({category}) ===")
 
@@ -58,7 +59,9 @@ def collect_app(app_name, app_id, category, max_pages):
             print(message)
             break
 
+
         if not entries:
+            empty_pages.append(page)
             print(f"Page {page}: no reviews returned, trying next page")
             continue
 
@@ -86,7 +89,12 @@ def collect_app(app_name, app_id, category, max_pages):
         if len(reviews) < TARGET_PER_APP and page < max_pages:
             time.sleep(DELAY_SECONDS)
 
-    status = "partial" if errors and reviews else "failed" if errors else "completed"
+    if not reviews:
+        status = "failed" if errors or empty_pages else "completed"
+    elif errors or empty_pages:
+        status = "partial"
+    else:
+        status = "completed"
 
     result = {
         "app_name": app_name,
@@ -97,6 +105,7 @@ def collect_app(app_name, app_id, category, max_pages):
         "pages_collected": pages_collected,
         "total_reviews": len(reviews),
         "status": status,
+        "empty_pages": empty_pages,
         "errors": errors,
         "reviews": reviews,
     }
